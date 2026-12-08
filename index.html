@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você ❤️</title>
+    <link rel="stylesheet" href="stley.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Tela 1: Formulário -->
+        <div id="tela-formulario" class="card">
+            <h1>Oi, amor! ❤️</h1>
+            <p class="subtitulo">Preenche aqui rapidinho:</p>
+            
+            <form id="form-amor">
+                <div class="input-group">
+                    <label for="nome">Seu nome:</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="apelido">Seu apelido:</label>
+                    <input type="text" id="apelido" placeholder="Ex: Vida, Amor..." required>
+                </div>
+
+                <button type="submit" class="btn-enviar">Continuar ❤️</button>
+            </form>
+        </div>
+
+        <!-- Tela 2: Mensagem de Amor -->
+        <div id="tela-surpresa" class="card escondido">
+            <div class="coracao-animado">❤️</div>
+            <h1 class="titulo-romantico">Te amo, <span id="nome-exibido"></span>!</h1>
+            
+            <p class="mensagem-final">
+                Você é tudo que eu sempre pedi a Deus , <strong id="apelido-exibido"></strong>. Obrigado por fazer meus dias mais felizes!
+            </p>
+            
+            <button id="btn-voltar" class="btn-secundario">Voltar</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('form-amor');
+        const telaFormulario = document.getElementById('tela-formulario');
+        const telaSurpresa = document.getElementById('tela-surpresa');
+        const btnVoltar = document.getElementById('btn-voltar');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const apelido = document.getElementById('apelido').value;
+
+            document.getElementById('nome-exibido').textContent = nome;
+            document.getElementById('apelido-exibido').textContent = apelido.toLowerCase();
+
+            telaFormulario.classList.add('escondido');
+            telaSurpresa.classList.remove('escondido');
+        });
+
+        btnVoltar.addEventListener('click', function() {
+            telaSurpresa.classList.add('escondido');
+            telaFormulario.classList.remove('escondido');
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
